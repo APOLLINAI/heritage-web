@@ -1,0 +1,275 @@
+/* ============================================================
+   assets/styles/layout.css
+   Description : Mise en page globale.
+   - Topbar (publique et admin)
+   - Layout admin (sidebar + contenu)
+   - Layout public (hero, sections pays)
+   - Page login admin
+   ============================================================ */
+
+/* ─────────────────────────────────────────────
+   TOPBAR — commune aux deux interfaces
+   ───────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--topbar-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Logo/marque dans la topbar */
+.topbar-brand { display: flex; align-items: center; gap: 10px; }
+.topbar-logo  {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.topbar-name { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 16px; }
+.topbar-sub  { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+/* Partie droite de la topbar */
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+/* Badge rôle admin dans la topbar */
+.role-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.role-super { background: var(--purple-light); color: var(--purple); }
+.role-pole  { background: var(--accent-light);  color: var(--accent-dark); }
+.admin-name { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+/* ─────────────────────────────────────────────
+   LAYOUT ADMIN : sidebar + zone de contenu
+   ───────────────────────────────────────────── */
+.admin-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: calc(100vh - var(--topbar-height));
+}
+
+/* SIDEBAR */
+.admin-sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  position: sticky;
+  top: var(--topbar-height);
+  height: calc(100vh - var(--topbar-height));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Info pôle (pour les admins de pôle) */
+.sidebar-pole-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+}
+.sidebar-pole-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.sidebar-pole-name { font-size: 13px; font-weight: 600; }
+.sidebar-pole-pays { font-size: 11px; color: var(--text-muted); }
+
+/* Libellé de section dans la sidebar */
+.sidebar-section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--text-light);
+  padding: 8px 12px 4px;
+}
+
+/* Items de navigation */
+.sidebar-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.nav-item:hover  { background: var(--bg); color: var(--text); }
+.nav-item.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 600; }
+
+/* Pied de la sidebar */
+.sidebar-footer { padding: 8px 12px; }
+
+/* Zone de contenu principal (admin) */
+.admin-content { padding: 28px 28px 48px; background: var(--bg); }
+
+/* ─────────────────────────────────────────────
+   LAYOUT PUBLIC (interface étudiants)
+   ───────────────────────────────────────────── */
+
+/* Conteneur principal */
+.public-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* HERO BANNER */
+.hero-banner {
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent) 100%);
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  margin-bottom: 36px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+/* Cercle décoratif en fond */
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  right: 60px; bottom: -80px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-content  { position: relative; z-index: 1; }
+.hero-eyebrow  { font-size: 12px; font-weight: 600; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.hero-title    { font-family: 'Sora', sans-serif; font-size: 32px; font-weight: 700; margin-bottom: 10px; line-height: 1.2; }
+.hero-sub      { font-size: 15px; opacity: 0.82; line-height: 1.6; max-width: 560px; }
+
+/* SECTION PAYS */
+.home-content  { }
+.pays-section  { margin-bottom: 36px; }
+.pays-header   {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+.pays-flag     { font-size: 26px; }
+.pays-nom      { font-size: 18px; font-weight: 700; flex: 1; }
+
+/* ─────────────────────────────────────────────
+   PAGE LOGIN ADMIN
+   ───────────────────────────────────────────── */
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+}
+.login-card {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.login-logo {
+  width: 60px; height: 60px;
+  background: var(--accent);
+  border-radius: var(--radius-xl);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  margin: 0 auto 20px;
+}
+.login-title { font-size: 24px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+.login-sub   { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 28px; }
+.login-form  { display: flex; flex-direction: column; gap: 16px; }
+.login-back  { text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-muted); }
+
+/* ─────────────────────────────────────────────
+   BADGE PÔLE (dashboard admin_pole)
+   ───────────────────────────────────────────── */
+.pole-badge-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent-dark);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+/* DASHBOARD HEADER */
+.dashboard-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE ADMIN
+   ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Sur tablette, la sidebar se met au-dessus */
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+  .nav-item    { padding: 7px 10px; font-size: 12px; }
+  .sidebar-pole-info, .sidebar-footer, .sidebar-section-label { display: none; }
+  .admin-content { padding: 20px 16px 40px; }
+}
+
+@media (max-width: 600px) {
+  .topbar  { padding: 0 16px; }
+  .topbar-sub, .admin-name { display: none; }
+  .public-main { padding: 20px 16px 48px; }
+  .hero-banner { padding: 28px 20px; }
+  .hero-title  { font-size: 24px; }
+  .login-card  { padding: 28px 20px; }
+}

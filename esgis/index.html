@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ESGIS — Bibliothèque des épreuves passées. Togo, Bénin, Gabon."/>
+  <!-- Sécurité : empêche le chargement de ressources non autorisées -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
+  <meta http-equiv="X-Frame-Options" content="DENY"/>
+  <title>ESGIS — Bibliothèque des épreuves</title>
+
+  <!-- ── STYLES ── -->
+  <link rel="stylesheet" href="assets/styles/base.css"/>
+  <link rel="stylesheet" href="assets/styles/components.css"/>
+  <link rel="stylesheet" href="assets/styles/layout.css"/>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       TOPBAR PUBLIQUE
+       Fixe en haut, commune à toutes les vues.
+  ══════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">E</div>
+      <div>
+        <div class="topbar-name">ESGIS Examens</div>
+        <div class="topbar-sub">Togo · Bénin · Gabon</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <!-- Lien vers l'espace admin (visible mais accès restreint par auth) -->
+      <button id="btn-admin" class="btn btn-secondary btn-sm">
+        🔒 Espace Admin
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       CONTENEUR PRINCIPAL
+       Le router injecte le contenu ici selon le hash.
+       Toutes les vues (home, pole, filiere) sont rendues
+       dynamiquement dans cette zone.
+  ══════════════════════════════════════════ -->
+  <main class="public-main">
+    <div id="router-content">
+      <!-- Contenu initial pendant le chargement JS -->
+      <div class="loading-state">
+        <div class="spinner"></div>
+        Chargement…
+      </div>
+    </div>
+  </main>
+
+  <!-- ══════════════════════════════════════════
+       SCRIPTS — ordre d'import OBLIGATOIRE
+       1. Supabase (librairie externe)
+       2. Config (clés, constantes)
+       3. Utilitaires (security, helpers, router)
+       4. Services (accès Supabase)
+       5. Composants UI
+       6. Pages
+       7. App bootstrap
+  ══════════════════════════════════════════ -->
+
+  <!-- 1. Librairie Supabase (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- 2. Configuration -->
+  <script src="js/config/supabase.js"></script>
+
+  <!-- 3. Utilitaires -->
+  <script src="js/utils/security.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/utils/router.js"></script>
+
+  <!-- 4. Services (data layer) -->
+  <script src="js/services/services.js"></script>
+
+  <!-- 5. Composants UI -->
+  <script src="js/components/components.js"></script>
+
+  <!-- 6. Pages publiques -->
+  <script src="js/pages/pages.js"></script>
+
+  <!-- 7. Bootstrap de l'application publique -->
+  <script src="js/app.js"></script>
+  <script>
+    // Démarre l'application publique au chargement de la page
+    document.addEventListener('DOMContentLoaded', () => PublicApp.boot());
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* ============================================================
+   assets/styles/base.css
+   Variables CSS, reset, typographie — palette ESGIS
+   À importer EN PREMIER dans chaque page HTML.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap');
+
+:root {
+  --bg: #f0ede8; --bg-alt: #e8e4de; --card: #faf9f7; --white: #ffffff;
+  --border: #e2ddd6; --border-strong: #c8c2b8;
+  --text: #1a1917; --text-muted: #6b6760; --text-light: #9c988f;
+  --accent: #2d5a8e; --accent-light: #eef3f9; --accent-dark: #1e3f63; --accent-hover: #234876;
+  --green: #2a7a4b; --green-light: #edf7f1; --green-dark: #1f5c38;
+  --red: #c0392b; --red-light: #fdf0ee; --red-dark: #962d22;
+  --amber: #b7651a; --amber-light: #fdf4ea;
+  --purple: #5b3fa0; --purple-light: #f2eefb;
+  --year-l1-bg:#e8f4fd; --year-l1-color:#1565c0;
+  --year-l2-bg:#f3e8fd; --year-l2-color:#6a0dad;
+  --year-l3-bg:#e8fdf0; --year-l3-color:#1b5e20;
+  --year-m1-bg:#fff3e0; --year-m1-color:#e65100;
+  --year-m2-bg:#fce4ec; --year-m2-color:#880e4f;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05);
+  --shadow:    0 2px 6px rgba(0,0,0,.09),0 1px 3px rgba(0,0,0,.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.11),0 2px 6px rgba(0,0,0,.07);
+  --shadow-lg: 0 10px 40px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.09);
+  --radius-sm:6px; --radius:10px; --radius-lg:14px; --radius-xl:20px;
+  --transition:.15s ease;
+  --topbar-height:60px; --sidebar-width:230px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{font-family:'Sora','Inter',sans-serif;line-height:1.25;color:var(--text)}
+a{color:var(--accent);text-decoration:none;transition:color var(--transition)}
+a:hover{color:var(--accent-dark)}
+p{line-height:1.65}
+
+.text-xs{font-size:11px} .text-sm{font-size:13px} .text-lg{font-size:16px} .text-xl{font-size:18px}
+.font-500{font-weight:500} .font-600{font-weight:600} .font-700{font-weight:700}
+.text-muted{color:var(--text-muted)} .text-light{color:var(--text-light)} .text-center{text-align:center}
+.flex{display:flex} .flex-center{display:flex;align-items:center}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+.flex-col{display:flex;flex-direction:column} .flex-wrap{flex-wrap:wrap}
+.gap-2{gap:8px} .gap-3{gap:12px} .gap-4{gap:16px} .gap-6{gap:24px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mb-8{margin-bottom:8px} .mb-16{margin-bottom:16px} .mb-24{margin-bottom:24px} .mb-32{margin-bottom:32px}
+.mt-8{margin-top:8px} .mt-16{margin-top:16px} .mt-24{margin-top:24px}
+.w-full{width:100%}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{display:inline-block;width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+.spinner-sm{width:16px;height:16px}
+.loading-state{display:flex;align-items:center;justify-content:center;gap:12px;padding:48px;color:var(--text-muted)}
+
+.empty-state{text-align:center;padding:48px 24px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px;display:block}
+.empty-state h3{font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px}
+.empty-state p{font-size:13px;margin-bottom:16px}
+
+.alert{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:500}
+.alert-error{background:var(--red-light);color:var(--red);border:1px solid #f0b8b3}
+.alert-success{background:var(--green-light);color:var(--green);border:1px solid #a8dcbe}
+.alert-info{background:var(--accent-light);color:var(--accent-dark);border:1px solid #c0d4ec}
+
+@media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
